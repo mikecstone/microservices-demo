@@ -14,6 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import os
 import random
 from locust import HttpUser, TaskSet, between
 
@@ -58,10 +59,10 @@ def checkout(l):
         'city': 'Mountain View',
         'state': 'CA',
         'country': 'United States',
-        'credit_card_number': '4432-8015-6152-0454',
-        'credit_card_expiration_month': '1',
-        'credit_card_expiration_year': '2039',
-        'credit_card_cvv': '672',
+        'credit_card_number': os.environ.get('LOAD_GEN_CC_NUMBER', '4111-1111-1111-1111'),
+        'credit_card_expiration_month': os.environ.get('LOAD_GEN_CC_EXPIRY_MONTH', '1'),
+        'credit_card_expiration_year': os.environ.get('LOAD_GEN_CC_EXPIRY_YEAR', '2030'),
+        'credit_card_cvv': os.environ.get('LOAD_GEN_CC_CVV', '000'),
     })
 
 class UserBehavior(TaskSet):
